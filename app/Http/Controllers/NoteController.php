@@ -23,9 +23,10 @@ class NoteController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    // نمایش فرم ایجاد یادداشت
     public function create()
     {
-        //
+        return view('notes.create');
     }
 
     /**
@@ -34,9 +35,23 @@ class NoteController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+    // ذخیره داده ها
     public function store(Request $request)
     {
-        //
+        // اعتبارسنجی داده ها
+        $request->validate([
+            'title'=> 'required|max:255',
+            'content'=> 'required',
+        ]);
+
+        //ذخیره در دیتابیس با Eloquent
+        Note::create([
+            'title'=> $request->title,
+            'content' => $request->content,
+        ]);
+
+        //بازگشت به صفحه نمایش لیست یادداشت ها
+        return redirect()->route('notes.index')->with('Success' , 'یادداشت ذخیره شد');
     }
 
     /**

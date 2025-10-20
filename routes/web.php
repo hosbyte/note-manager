@@ -15,7 +15,7 @@ use App\Http\Controllers\NoteController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/notes');
 });
 
 Route::resource('notes', NoteController::class);
