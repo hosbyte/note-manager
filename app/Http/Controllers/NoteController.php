@@ -14,7 +14,9 @@ class NoteController extends Controller
      */
     public function index()
     {
-        $notes = Note::all(); // گرفتن همه یاداشت ها
+        // گرفتن همه یاداشت ها
+        $notes = Note::latest()->get(); 
+
         return view('notes.index' , compact("notes"));
     }
 
@@ -60,9 +62,13 @@ class NoteController extends Controller
      * @param  \App\Models\Note  $note
      * @return \Illuminate\Http\Response
      */
-    public function show(Note $note)
+    public function show($id)
     {
-        //
+        // یادداشت مورد نظر رو بر اساس id پیدا کن
+        $note = Note::findOrFail($id);
+
+        // ویو مربوط به نمایش یادداشت رو نمایش بده
+        return view('notes.show' ,compact('note'));
     }
 
     /**
@@ -71,9 +77,13 @@ class NoteController extends Controller
      * @param  \App\Models\Note  $note
      * @return \Illuminate\Http\Response
      */
-    public function edit(Note $note)
+    public function edit($id)
     {
-        //
+        // یادداشت مورد نظر رو پیدا کن
+        $note = Note::findOrFail($id);
+
+        // ویو فرم ویرایش رو نشون بده
+        return view('notes.edit' , compact('note'));
     }
 
     /**
@@ -83,9 +93,25 @@ class NoteController extends Controller
      * @param  \App\Models\Note  $note
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Note $note)
+    public function update(Request $request, $id)
     {
-        //
+        // اعتبارسنجی داده‌ها
+        $request -> validate([
+            'title' => 'required | max:255',
+            'content' => 'required',
+        ]);
+
+        // یادداشت مورد نظر رو پیدا کن
+        $note = Note::findOrFail($id);
+
+        // بروزرسانی فیلدها
+        $note->update([
+            'title' => $request->title,
+            'content' => $request->content,
+        ]);
+
+        // برگشت به صفحه لیست با پیام موفقیت
+        return redirect()->route('notes.index')->with('Success' , 'با موفقیت تغییر یافت');
     }
 
     /**
@@ -94,8 +120,13 @@ class NoteController extends Controller
      * @param  \App\Models\Note  $note
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Note $note)
+    public function destroy($id)
     {
         //
+        $note = Note::findOrFail($id);
+
+        $note->delete();
+
+        return redirect()->route('notes.index')->with('Success' . 'با موفقیت حذف شد');
     }
 }
