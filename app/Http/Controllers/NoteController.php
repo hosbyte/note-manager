@@ -49,11 +49,11 @@ class NoteController extends Controller
         //ذخیره در دیتابیس با Eloquent
         Note::create([
             'title'=> $request->title,
-            'content' => $request->content,
+            'content' => $request->input('content'),
         ]);
 
         //بازگشت به صفحه نمایش لیست یادداشت ها
-        return redirect()->route('notes.index')->with('Success' , 'یادداشت ذخیره شد');
+        return redirect()->route('notes.index')->with('success' , 'یادداشت ذخیره شد');
     }
 
     /**
@@ -97,7 +97,7 @@ class NoteController extends Controller
     {
         // اعتبارسنجی داده‌ها
         $request -> validate([
-            'title' => 'required | max:255',
+            'title' => 'required|max:255',
             'content' => 'required',
         ]);
 
@@ -107,11 +107,11 @@ class NoteController extends Controller
         // بروزرسانی فیلدها
         $note->update([
             'title' => $request->title,
-            'content' => $request->content,
+            'content' => $request->input('content'),
         ]);
 
         // برگشت به صفحه لیست با پیام موفقیت
-        return redirect()->route('notes.index')->with('Success' , 'با موفقیت تغییر یافت');
+        return redirect()->route('notes.index')->with('success' , 'با موفقیت تغییر یافت');
     }
 
     /**
@@ -127,6 +127,6 @@ class NoteController extends Controller
 
         $note->delete();
 
-        return redirect()->route('notes.index')->with('Success' . 'با موفقیت حذف شد');
+        return redirect()->route('notes.index')->with('success' . 'با موفقیت حذف شد');
     }
 }
